@@ -120,6 +120,10 @@ The dependency script downloads pinned Unicorn 2.1.4 runtime and source archives
 - [VMProtect 3.6.x–3.8.x anti-VM analysis](https://ivankozlovsky.com/blog/vmprotect-36x-38x-anti-vm-analysis)
 - [VMProtect 3.9.x–3.10.x anti-VM analysis](https://ivankozlovsky.com/blog/vmprotect-39x-310x-anti-vm-analysis)
 
+## Educational use
+
+This project is intended for education and authorized research only. Use it only with your own software or with the owner's explicit permission. It is not intended for cracking or redistributing third-party software, bypassing licenses, DRM or anti-cheat systems, or gaining unauthorized access.
+
 ---
 
 **Ivan Kozlovsky** · [Website](https://ivankozlovsky.com) · [Email](mailto:contact@ivankozlovsky.com) · [PGP](https://ivankozlovsky.com/pgp.asc)

@@ -14,7 +14,7 @@ Run protected programs inside a VM. Separate profiles for **3.3.1–3.12.0**.
 
 <br>
 
-<img src="media/screenshots/settings.png" width="492" alt="KozVM settings with version selection and anti-VM options">
+<img src="media/screenshots/settings-v1.1.0.png" width="492" alt="KozVM v1.1.0 settings with VMProtect 3.12.0 selected and the current check options">
 
 </div>
 
@@ -48,7 +48,7 @@ Requires **x64dbg** and the **Microsoft Visual C++ x64 runtime**. Python is only
 You can change profiles from the menu without opening Settings.
 
 <p align="center">
-  <img src="media/screenshots/profiles-menu-v1.1.0.jpg" width="238" alt="KozVM menu with nine version profiles from 3.3.1 through 3.12.0">
+  <img src="media/screenshots/profiles-menu-v1.1.0-hidpi.png" width="238" alt="KozVM menu with nine version profiles from 3.3.1 through 3.12.0">
 </p>
 
 ## Tested versions
@@ -95,7 +95,7 @@ In the latest local checks, snapshot discovery took about 8–20 seconds for 3.3
 BasicProbe is protected with each VMProtect version, then run **inside VirtualBox** under x64dbg. The video includes protection setup, profile selection and the program running with KozVM enabled.
 
 <p align="center">
-  <a href="https://ivankozlovsky.com/uploads/videos/VMProtect-anti-vm-bypass-test-example-video-x64.mp4"><img src="media/demo-x64-preview.jpg" width="560" alt="Watch the KozVM x64 demo in VirtualBox"></a>
+  <a href="https://ivankozlovsky.com/uploads/videos/VMProtect-anti-vm-bypass-test-example-video-x64.mp4"><img src="media/demo-x64-preview-v1.1.0.png" width="560" alt="Watch the original KozVM x64 demo in VirtualBox"></a>
   <br>
   <a href="https://ivankozlovsky.com/uploads/videos/VMProtect-anti-vm-bypass-test-example-video-x64.mp4">Watch the x64 demo</a>
 </p>

@@ -6,7 +6,7 @@
 
 **VMProtect anti-anti-VM for x64dbg**
 
-Run protected programs inside a VM. Separate profiles for **3.3.1–3.10.1**.
+Run protected programs inside a VM. Separate profiles for **3.3.1–3.12.0**.
 
 ![Architecture](https://img.shields.io/badge/x64-30363d?style=flat-square) ![Driver](https://img.shields.io/badge/kernel_driver-not_required-15803d?style=flat-square) [![Release](https://img.shields.io/github/v/release/ivanpotatoes/KozVM?style=flat-square&color=15803d)](https://github.com/ivanpotatoes/KozVM/releases/latest)
 
@@ -28,8 +28,11 @@ KozVM grew out of my version-by-version analysis of VMProtect's anti-VM checks. 
 
 | Package | Contents |
 | :--- | :--- |
-| [**KozVM v1.0 · x64**](https://github.com/ivanpotatoes/KozVM/releases/download/v1.0/KozVM-v1.0-x64.zip) | Plugin, default INI and Unicorn runtime |
-| [Source package](https://github.com/ivanpotatoes/KozVM/releases/download/v1.0/KozVM-v1.0-source.zip) | Release sources, including the corresponding Unicorn source archive |
+| [**KozVM v1.1.0 · x64**](https://github.com/ivanpotatoes/KozVM/releases/download/v1.1.0/KozVM-v1.1.0-x64.zip) | Plugin, default INI and Unicorn runtime |
+| [Source package](https://github.com/ivanpotatoes/KozVM/releases/download/v1.1.0/KozVM-v1.1.0-source.zip) | Release sources, including the corresponding Unicorn source archive |
+| [SHA-256 checksums](https://github.com/ivanpotatoes/KozVM/releases/download/v1.1.0/SHA256SUMS.txt) | Checksums for both ZIP packages |
+
+v1.1.0 includes the startup and discovery fixes and the new 3.10.4 and 3.12.0 profiles. KozCRC is not required.
 
 Requires **x64dbg** and the **Microsoft Visual C++ x64 runtime**. Python is only needed when preparing a source build.
 
@@ -45,7 +48,7 @@ Requires **x64dbg** and the **Microsoft Visual C++ x64 runtime**. Python is only
 You can change profiles from the menu without opening Settings.
 
 <p align="center">
-  <img src="media/screenshots/profiles-menu.png" width="238" alt="KozVM menu with seven separate version profiles">
+  <img src="media/screenshots/profiles-menu.png" width="238" alt="KozVM version profile menu">
 </p>
 
 ## Tested versions
@@ -59,8 +62,10 @@ You can change profiles from the menu without opening Settings.
 | 3.8.0 | `380` | Tested |
 | 3.9.4 | `394` | Tested |
 | 3.10.1 | `3101` | Tested |
+| 3.10.4 | `3104` | Tested |
+| 3.12.0 | `3120` | Tested |
 
-Tests used BasicProbe protected with each listed version. Results apply to those samples and settings; other protected programs may take different paths.
+The v1.1.0 x64 Release build was checked locally in x64dbg with a protected hello sample for every listed version, using each version's own profile and no KozCRC. All three CPUID handlers ran and every sample printed hello. Firmware and module handlers also ran for 3.9.4, 3.10.1, 3.10.4 and 3.12.0. These were local Windows 10 debugger checks. Earlier BasicProbe tests and the VirtualBox demo are shown below. Results apply to those samples and settings; other protected programs may take different paths.
 
 **x32 is not implemented.** The `x32` branch is reserved for future development. `main` contains the published project and `x64` tracks the x64 implementation.
 
@@ -68,11 +73,11 @@ Tests used BasicProbe protected with each listed version. Results apply to those
 
 | Option | Profiles |
 | :--- | :--- |
-| CPUID compatibility | All seven tested versions |
-| Firmware scanner | 3.9.4 and 3.10.1 |
-| Sandboxie module query (`sbiedll.dll`) | 3.9.4 and 3.10.1 |
+| CPUID compatibility | All nine listed versions |
+| Firmware scanner | 3.9.4, 3.10.1, 3.10.4 and 3.12.0 |
+| Sandboxie module query (`sbiedll.dll`) | 3.9.4, 3.10.1, 3.10.4 and 3.12.0 |
 
-`KozVM.dp64.ini` stores the selected profile, automatic startup setting and individual options. Each version has its own implementation. Adding an INI entry alone does not add support for another version.
+`KozVM.dp64.ini` stores the selected profile, automatic startup setting and individual options. The 3.10.4 and 3.12.0 profiles share the 3.10.1 implementation while keeping separate menu entries and INI values. Adding an INI entry alone does not add support for another version.
 
 <details>
 <summary><strong>How discovery works</strong></summary>
@@ -80,6 +85,8 @@ Tests used BasicProbe protected with each listed version. Results apply to those
 Unicorn executes an isolated snapshot to locate CPUID sites. KozVM then installs hardware breakpoints in the live target. Paths it does not recognize fall back to slower guarded discovery, which is reported in the log.
 
 Available hardware breakpoint slots can affect installation. If startup takes longer than expected or installation fails, check the discovery messages before continuing.
+
+In the latest local checks, snapshot discovery took about 8–20 seconds for 3.3.1–3.10.4 and 54 seconds for 3.12.0. Times vary by machine. The 3.12.0 profile shares the 60-second discovery budget with the 3.10.1 implementation.
 
 </details>
 

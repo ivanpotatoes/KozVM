@@ -1,4 +1,5 @@
 build/
+dependencies/
 .vs/
 *.dp64
 *.dp32

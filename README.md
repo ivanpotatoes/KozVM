@@ -48,7 +48,7 @@ Requires **x64dbg** and the **Microsoft Visual C++ x64 runtime**. Python is only
 You can change profiles from the menu without opening Settings.
 
 <p align="center">
-  <img src="media/screenshots/profiles-menu.png" width="238" alt="KozVM version profile menu">
+  <img src="media/screenshots/profiles-menu-v1.1.0.jpg" width="238" alt="KozVM menu with nine version profiles from 3.3.1 through 3.12.0">
 </p>
 
 ## Tested versions

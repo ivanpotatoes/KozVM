@@ -95,7 +95,7 @@ In the latest local checks, snapshot discovery took about 8–20 seconds for 3.3
 BasicProbe is protected with each VMProtect version, then run **inside VirtualBox** under x64dbg. The video includes protection setup, profile selection and the program running with KozVM enabled.
 
 <p align="center">
-  <a href="https://ivankozlovsky.com/uploads/videos/VMProtect-anti-vm-bypass-test-example-video-x64.mp4"><img src="media/demo-x64-preview-v1.1.0.png" width="560" alt="Watch the original KozVM x64 demo in VirtualBox"></a>
+  <a href="https://ivankozlovsky.com/uploads/videos/VMProtect-anti-vm-bypass-test-example-video-x64.mp4"><img src="media/demo-x64-preview.jpg" width="560" alt="Watch the KozVM x64 demo in VirtualBox"></a>
   <br>
   <a href="https://ivankozlovsky.com/uploads/videos/VMProtect-anti-vm-bypass-test-example-video-x64.mp4">Watch the x64 demo</a>
 </p>
